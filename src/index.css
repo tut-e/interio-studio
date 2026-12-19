@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@import "@fontsource-variable/cormorant";
+@import "@fontsource-variable/manrope";
+
+@theme {
+  --font-serif: "Cormorant Variable", Georgia, serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+
+  --color-obsidian: #0d0d0e;
+  --color-graphite: #161618;
+  --color-surface: #1f1f23;
+  --color-champagne: #d4b886;
+  --color-champagne-hover: #e5cca0;
+  --color-ivory: #f4f2ed;
+  --color-muted: #8e8e93;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-obsidian);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-serif);
+  }
+}

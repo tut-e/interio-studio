@@ -1,0 +1,30 @@
+{
+  "nav": {
+    "projects": "Projects",
+    "about": "About",
+    "services": "Services",
+    "contact": "Contact",
+    "cta": "Get an Estimate"
+  },
+  "hero": {
+    "title": "Timeless Architecture & Interiors",
+    "subtitle": "Turnkey design and build for private residences and commercial spaces",
+    "button": "Discuss Your Project"
+  },
+  "quiz": {
+    "step1_title": "Select Property Type",
+    "apartment": "Apartment / Penthouse",
+    "house": "Private House / Villa",
+    "commercial": "Commercial / Restaurant",
+    "area_label": "Total Area (sq. m)",
+    "estimate_result": "Estimated design project cost:",
+    "submit": "Get Quote via Telegram / WhatsApp"
+  },
+  "header": {
+    "portfolio": "Portfolio",
+    "services": "Services & Pricing",
+    "calculator": "Calculator",
+    "about": "About",
+    "cta": "Discuss Your Project"
+  }
+}
