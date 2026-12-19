@@ -1,15 +1,25 @@
 {
   "nav": {
-    "projects": "Projects",
-    "about": "About",
-    "services": "Services",
-    "contact": "Contact",
-    "cta": "Get an Estimate"
+    "about": "ABOUT",
+    "projects": "PROJECT",
+    "services": "BLOG",
+    "calculator": "CALCULATOR",
+    "contact": "CONTACT"
   },
   "hero": {
-    "title": "Timeless Architecture & Interiors",
-    "subtitle": "Turnkey design and build for private residences and commercial spaces",
-    "button": "Discuss Your Project"
+    "rating": "4.9/5",
+    "ratingCaption": "BUILT ON 220+ VERIFIED EXPERIENCES",
+    "cols": {
+      "col1": "RESIDENTIAL INTERIOR",
+      "col2": "COMMERCIAL INTERIOR",
+      "col3": "MATERIAL SECTION",
+      "col4": "HOME RENOVATION"
+    }
+  },
+  "menu": {
+    "rights": "© 2026 ALL RIGHTS RESERVED",
+    "terms": "TERMS & CONDITIONS",
+    "privacy": "PRIVACY POLICY"
   },
   "quiz": {
     "step1_title": "Select Property Type",
@@ -19,12 +29,5 @@
     "area_label": "Total Area (sq. m)",
     "estimate_result": "Estimated design project cost:",
     "submit": "Get Quote via Telegram / WhatsApp"
-  },
-  "header": {
-    "portfolio": "Portfolio",
-    "services": "Services & Pricing",
-    "calculator": "Calculator",
-    "about": "About",
-    "cta": "Discuss Your Project"
   }
 }
