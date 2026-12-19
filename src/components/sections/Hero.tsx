@@ -2,6 +2,14 @@ import { useTranslation } from "react-i18next";
 import { motion } from "motion/react";
 import { InterioWordmark } from "../ui/InterioWordmark";
 
+const CLIENT_AVATARS = [
+  "/avatars/client-1.jpg",
+  "/avatars/client-2.jpg",
+  "/avatars/client-3.jpg",
+  "/avatars/client-4.jpg",
+  "/avatars/client-5.jpg",
+];
+
 export function Hero() {
   const { t } = useTranslation();
 
@@ -13,101 +21,89 @@ export function Hero() {
   ];
 
   return (
-    <section className="relative min-h-screen w-full bg-[#09090B] text-white px-4 sm:px-8 flex flex-col justify-between overflow-hidden">
-      {/* Фоновое изображение интерьера */}
+    <section className="relative min-h-screen w-full bg-[#070709] text-white px-4 sm:px-8 flex flex-col justify-between overflow-hidden">
+      {/* Затемненное фоновое видео интерьера */}
       <motion.div
         initial={{ scale: 1.06, opacity: 0 }}
-        animate={{ scale: 1, opacity: 0.72 }}
+        animate={{ scale: 1, opacity: 0.48 }}
         transition={{ duration: 1.5, ease: "easeOut" }}
         className="absolute inset-0 z-0"
       >
-        {/* Фоновое видео интерьера (бесконечный бумеранг) */}
-        <motion.div
-          initial={{ scale: 1.06, opacity: 0 }}
-          animate={{ scale: 1, opacity: 0.72 }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
-          className="absolute inset-0 z-0"
-        >
-          <video
-            src="/hero-interior.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/25 to-black/80" />
-        </motion.div>
-        {/* Мягкие градиенты для читаемости тонких линий и белого текста */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/25 to-black/80" />
+        <video
+          src="/hero-interior.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-transparent to-black/85" />
       </motion.div>
 
-      {/* Сквозные вертикальные линии 4-колоночной сетки на всю высоту экрана */}
+      {/* Внешняя рамка контейнера */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-10 px-4 sm:px-8"
       >
-        <div className="max-w-[1600px] h-full mx-auto grid grid-cols-2 lg:grid-cols-4 border-x border-white/10">
-          <div className="lg:border-r border-white/10 h-full" />
-          <div className="hidden lg:block border-r border-white/10 h-full" />
-          <div className="hidden lg:block border-r border-white/10 h-full" />
-          <div className="h-full" />
-        </div>
+        <div className="max-w-[1600px] h-full mx-auto border-x border-white/10" />
       </div>
 
-      {/* Пустой отступ сверху под фиксированный Header */}
-      <div className="h-24 shrink-0" />
+      {/* Верхняя зона с одной вертикальной линией (на 25%) до логотипа */}
+      <div className="relative z-20 max-w-[1600px] w-full mx-auto flex-1 grid grid-cols-1 lg:grid-cols-4">
+        <div className="lg:border-r border-white/10 flex flex-col justify-end pt-28">
+          {/* Карточка рейтинга 4.9/5 */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="relative border-y border-white/10 py-4 px-4 sm:px-6 flex items-center justify-between gap-3"
+          >
+            <span className="absolute top-1.5 left-4 sm:left-6 text-[6px] leading-none text-white/35">
+              ▪▪
+            </span>
 
-      {/* Центральная зона: Блок рейтинга в 1-й колонке + Крупный логотип во всю ширину */}
-      <div className="relative z-20 max-w-[1600px] w-full mx-auto mt-auto pb-8 sm:pb-12">
-        {/* Блок с аватарами и рейтингом 4.9/5 (вписывается в 1-ю колонку сетки) */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="grid grid-cols-1 lg:grid-cols-4"
-        >
-          <div className="border-t border-white/15 pt-4 pb-6 px-4 sm:px-6 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              {/* Мини-стек аватаров клиентов */}
+            <div className="flex items-center gap-3 pt-1">
               <div className="flex -space-x-2 shrink-0">
-                {[1, 2, 3, 4].map((num) => (
-                  <div
-                    key={num}
-                    className="w-6 h-6 rounded-full border border-black/80 bg-zinc-700 overflow-hidden flex items-center justify-center text-[9px] text-white/80"
-                  >
-                    <span className="font-medium">{num}</span>
-                  </div>
+                {CLIENT_AVATARS.map((src, idx) => (
+                  <img
+                    key={idx}
+                    src={src}
+                    alt={`Client ${idx + 1}`}
+                    className="w-6 h-6 rounded-full border border-black/90 object-cover bg-zinc-800"
+                  />
                 ))}
               </div>
 
               <div>
-                <div className="flex items-center gap-1.5 text-[11px] font-medium text-white">
-                  <span className="tracking-tighter text-white">★★★★★</span>
+                <div className="flex items-center gap-1.5 text-[11px] font-medium text-white leading-tight">
+                  <span className="tracking-tight text-white">★★★★★</span>
                   <span>{t("hero.rating")}</span>
                 </div>
-                <p className="text-[9px] tracking-[0.08em] text-white/65 uppercase mt-0.5">
+                <p className="text-[8.5px] tracking-[0.08em] text-white/65 uppercase mt-0.5 leading-tight">
                   {t("hero.ratingCaption")}
                 </p>
               </div>
             </div>
 
-            <span className="text-[7px] text-white/35 self-end">▪▪</span>
-          </div>
-        </motion.div>
-
-        {/* Гигантская типографика INTERIO® STUDIO */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="px-4 sm:px-6 pt-2"
-        >
-          <InterioWordmark size="hero" />
-        </motion.div>
+            <span className="text-[6px] leading-none text-white/35 self-end">
+              ▪▪
+            </span>
+          </motion.div>
+        </div>
       </div>
 
-      {/* Нижняя 4-колоночная панель с горизонтальной линией */}
+      {/* Крупный логотип INTERIO® STUDIO (линия выше прерывается над ним) */}
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.85, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-20 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-7 sm:py-10"
+      >
+        <InterioWordmark size="hero" />
+      </motion.div>
+
+      {/* Нижняя 4-колоночная панель с разделителями только внутри неё */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -119,10 +115,12 @@ export function Hero() {
             <a
               key={idx}
               href={col.href}
-              className="group py-6 px-4 sm:px-6 flex items-center justify-between text-[11px] tracking-[0.14em] text-white/75 hover:text-white hover:bg-white/[0.03] transition-colors uppercase border-b sm:border-b-0 border-white/10"
+              className={`group py-6 px-4 sm:px-6 flex items-center justify-between text-[11px] tracking-[0.14em] text-white/75 hover:text-white hover:bg-white/[0.03] transition-colors uppercase border-b sm:border-b-0 border-white/10 ${
+                idx < 3 ? "lg:border-r lg:border-white/10" : ""
+              }`}
             >
               <span>{col.label}</span>
-              <span className="text-[7px] text-white/35 group-hover:text-white/80 transition-colors">
+              <span className="text-[6px] text-white/35 group-hover:text-white/80 transition-colors">
                 {col.dots}
               </span>
             </a>
