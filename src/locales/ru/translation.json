@@ -343,5 +343,46 @@
         "date": "16 НОЯБРЯ, 2023"
       }
     ]
+  },
+  "projectsPage": {
+    "heroTitle": "ПРОЕКТЫ",
+    "items": [
+      {
+        "slug": "modern-luxury-residence",
+        "location": "Нью-Йорк, США",
+        "year": "(2026)",
+        "title": "Современная резиденция"
+      },
+      {
+        "slug": "luxury-penthouse-design",
+        "location": "Майами, США",
+        "year": "(2025)",
+        "title": "Дизайн видового пентхауса"
+      },
+      {
+        "slug": "executive-office-workspace",
+        "location": "Лос-Анджелес, США",
+        "year": "(2026)",
+        "title": "Представительский офис"
+      },
+      {
+        "slug": "modern-retail-showroom",
+        "location": "Даллас, США",
+        "year": "(2024)",
+        "title": "Современный шоурум"
+      },
+      {
+        "slug": "boutique-cafe-interior",
+        "location": "Чикаго, США",
+        "year": "(2025)",
+        "title": "Интерьер бутик-кафе"
+      },
+      {
+        "slug": "contemporary-villa-interior",
+        "location": "Сан-Франциско, США",
+        "year": "(2024)",
+        "title": "Интерьер современной виллы"
+      }
+    ]
   }
 }

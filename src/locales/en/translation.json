@@ -343,5 +343,46 @@
         "date": "NOVEMBER 16, 2023"
       }
     ]
+  },
+  "projectsPage": {
+    "heroTitle": "PROJECT",
+    "items": [
+      {
+        "slug": "modern-luxury-residence",
+        "location": "New York, USA",
+        "year": "(2026)",
+        "title": "Modern Luxury Residence"
+      },
+      {
+        "slug": "luxury-penthouse-design",
+        "location": "Miami, USA",
+        "year": "(2025)",
+        "title": "Luxury Penthouse Design"
+      },
+      {
+        "slug": "executive-office-workspace",
+        "location": "Los Angeles, USA",
+        "year": "(2026)",
+        "title": "Executive Office Workspace"
+      },
+      {
+        "slug": "modern-retail-showroom",
+        "location": "Dallas, USA",
+        "year": "(2024)",
+        "title": "Modern Retail Showroom"
+      },
+      {
+        "slug": "boutique-cafe-interior",
+        "location": "Chicago, USA",
+        "year": "(2025)",
+        "title": "Boutique Café Interior"
+      },
+      {
+        "slug": "contemporary-villa-interior",
+        "location": "San Francisco, USA",
+        "year": "(2024)",
+        "title": "Contemporary Villa Interior"
+      }
+    ]
   }
 }
