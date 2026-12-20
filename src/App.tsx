@@ -3,6 +3,7 @@ import { PageLayout } from "./components/layout/PageLayout";
 import { HomePage } from "./pages/HomePage";
 import { AboutPage } from "./pages/AboutPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
+import { ProjectDetailPage } from "./pages/ProjectDetailPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
 export function App() {
@@ -30,6 +31,14 @@ export function App() {
           element={
             <PageLayout>
               <ProjectsPage />
+            </PageLayout>
+          }
+        />
+        <Route
+          path="/projects/:slug"
+          element={
+            <PageLayout>
+              <ProjectDetailPage />
             </PageLayout>
           }
         />

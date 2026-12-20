@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "motion/react";
+import { Link } from "react-router-dom";
 
 export interface ProjectCatalogItem {
   slug: string;
@@ -141,7 +142,7 @@ export function ProjectsGridSection() {
               className="inline-flex flex-col max-w-[92vw]"
             >
               {/* Верхняя панель над фото */}
-              <div className="w-full flex items-center justify-between gap-6 text-white mb-3">
+              <div className="w-full flex items-center justify-between gap-4 text-white mb-3">
                 <div className="truncate">
                   <span className="text-sm sm:text-base font-medium">
                     {selected.item.title}
@@ -151,14 +152,24 @@ export function ProjectsGridSection() {
                   </span>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setSelected(null)}
-                  aria-label="Close preview"
-                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
-                >
-                  ✕
-                </button>
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <Link
+                    to={`/projects/${selected.item.slug}`}
+                    onClick={() => setSelected(null)}
+                    className="px-4 py-1.5 rounded-full bg-white text-[#111111] hover:bg-zinc-200 text-[10px] sm:text-[11px] font-semibold tracking-[0.1em] uppercase transition-colors"
+                  >
+                    {t("projectsPage.viewCase", "Подробнее →")}
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelected(null)}
+                    aria-label="Close preview"
+                    className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                </div>
               </div>
 
               {/* Полноразмерное изображение */}
