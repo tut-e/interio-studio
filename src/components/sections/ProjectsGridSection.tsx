@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 
 export interface ProjectCatalogItem {
   slug: string;
@@ -10,23 +10,44 @@ export interface ProjectCatalogItem {
 }
 
 const GRID_IMAGES = [
-  "/projects/project-1.jpg", // Колонка 1, верх (стандарт)
-  "/projects/project-4.jpg", // Колонка 1, низ (высокая)
-  "/projects/project-2.jpg", // Колонка 2, верх (высокая)
-  "/projects/project-5.jpg", // Колонка 2, низ (стандарт)
-  "/projects/project-3.jpg", // Колонка 3, верх (стандарт)
-  "/projects/project-6.jpg", // Колонка 3, низ (высокая)
+  "/projects/project-1.jpg",
+  "/projects/project-4.jpg",
+  "/projects/project-2.jpg",
+  "/projects/project-5.jpg",
+  "/projects/project-3.jpg",
+  "/projects/project-6.jpg",
 ];
 
 export function ProjectsGridSection() {
   const { t } = useTranslation();
+  const [selected, setSelected] = useState<{
+    item: ProjectCatalogItem;
+    img: string;
+  } | null>(null);
 
   const items = t("projectsPage.items", {
     returnObjects: true,
   }) as ProjectCatalogItem[];
   const safeItems = Array.isArray(items) ? items : [];
 
-  // Группируем по 2 карточки в 3 колонки для идеального masonry-выравнивания
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+
+    if (selected) {
+      document.body.style.overflow = "hidden";
+      window.addEventListener("keydown", handleKeyDown);
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selected]);
+
   const columns = [
     [
       { item: safeItems[0], img: GRID_IMAGES[0], tall: false, idx: 0 },
@@ -64,12 +85,10 @@ export function ProjectsGridSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.1 }}
                     transition={{ duration: 0.55, delay: idx * 0.06 }}
-                    className="group border-b border-black/[0.06] bg-white/40 hover:bg-white transition-colors duration-300"
+                    onClick={() => setSelected({ item, img })}
+                    className="group border-b border-black/[0.06] bg-white/40 hover:bg-white transition-colors duration-300 cursor-pointer"
                   >
-                    <Link
-                      to={`/projects/${item.slug}`}
-                      className="block p-5 sm:p-6"
-                    >
+                    <div className="block p-5 sm:p-6">
                       {/* Верх карточки: Локация и год */}
                       <div className="flex items-center justify-between text-[11px] sm:text-xs font-medium text-zinc-400 mb-5">
                         <span>{item.location}</span>
@@ -93,7 +112,7 @@ export function ProjectsGridSection() {
                       <h3 className="text-base sm:text-lg font-medium tracking-[-0.01em] text-[#111111] group-hover:text-black">
                         {item.title}
                       </h3>
-                    </Link>
+                    </div>
                   </motion.article>
                 );
               })}
@@ -101,6 +120,57 @@ export function ProjectsGridSection() {
           ))}
         </div>
       </div>
+
+      {/* Лайтбокс для просмотра фото без серых полей по бокам */}
+      <AnimatePresence>
+        {selected && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={() => setSelected(null)}
+            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex flex-col max-w-[92vw]"
+            >
+              {/* Верхняя панель над фото */}
+              <div className="w-full flex items-center justify-between gap-6 text-white mb-3">
+                <div className="truncate">
+                  <span className="text-sm sm:text-base font-medium">
+                    {selected.item.title}
+                  </span>
+                  <span className="text-xs text-white/50 ml-3">
+                    {selected.item.location} {selected.item.year}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelected(null)}
+                  aria-label="Close preview"
+                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                >
+                  ✕
+                </button>
+              </div>
+
+              {/* Полноразмерное изображение */}
+              <img
+                src={selected.img}
+                alt={selected.item.title}
+                className="max-h-[82vh] max-w-[92vw] w-auto h-auto rounded-[6px] shadow-2xl block"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
