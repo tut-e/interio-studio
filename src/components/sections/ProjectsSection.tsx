@@ -50,9 +50,8 @@ export function ProjectsSection() {
           <span className="text-[10px] sm:text-[11px] font-medium tracking-[0.14em] text-zinc-500 uppercase">
             {t("projects.sectionTag")}
           </span>
-
-          {/* Компактный переключатель слайдов как в правом верхнем углу макета */}
-          <div className="flex items-center bg-zinc-200/80 p-1 rounded-[4px] border border-black/[0.06]">
+          {/* Компактный переключатель слайдов только для десктопа */}
+          <div className="hidden lg:flex items-center bg-zinc-200/80 p-1 rounded-[4px] border border-black/[0.06]">
             <button
               type="button"
               onClick={() => scrollByDirection(-1)}
