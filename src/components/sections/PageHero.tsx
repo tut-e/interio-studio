@@ -59,7 +59,7 @@ export function PageHero({
   };
 
   return (
-    <section className="relative w-full min-h-[68vh] sm:min-h-[76vh] bg-[#09090B] text-white px-4 sm:px-8 pt-32 pb-16 sm:pb-24 flex flex-col justify-end overflow-hidden">
+    <section className="relative w-full min-h-screen bg-[#09090B] text-white px-4 sm:px-8 pt-32 pb-16 sm:pb-24 flex flex-col justify-end overflow-hidden">
       {/* Фоновое видео с мгновенной картинкой-заглушкой */}
       <motion.div
         initial={{ scale: 1.06, opacity: 0 }}

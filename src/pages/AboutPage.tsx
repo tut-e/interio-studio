@@ -3,6 +3,7 @@ import { PageHero } from "../components/sections/PageHero";
 import { AboutSection } from "../components/sections/AboutSection";
 import { ProcessSection } from "../components/sections/ProcessSection";
 import { ExpertsSection } from "../components/sections/ExpertsSection";
+import { PartnersStrip } from "../components/sections/PartnersStrip";
 import { AwardsSection } from "../components/sections/AwardsSection";
 import { TestimonialsSection } from "../components/sections/TestimonialsSection";
 import { JournalSection } from "../components/sections/JournalSection";
@@ -18,9 +19,10 @@ export function AboutPage() {
         bgVideo="/about-hero.mp4"
         stylizeO={Boolean(t("aboutPage.heroO"))}
       />
-      <AboutSection />
+      <AboutSection showPartners={false} />
       <ProcessSection />
       <ExpertsSection />
+      <PartnersStrip standalone />
       <AwardsSection />
       <TestimonialsSection />
       <JournalSection />
