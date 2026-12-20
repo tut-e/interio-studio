@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { PageLayout } from "./components/layout/PageLayout";
 import { HomePage } from "./pages/HomePage";
+import { AboutPage } from "./pages/AboutPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
 export function App() {
@@ -12,6 +13,14 @@ export function App() {
           element={
             <PageLayout>
               <HomePage />
+            </PageLayout>
+          }
+        />
+        <Route
+          path="/about"
+          element={
+            <PageLayout>
+              <AboutPage />
             </PageLayout>
           }
         />

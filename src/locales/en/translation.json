@@ -307,5 +307,41 @@
     "title": "OOPS! PAGE NOT FOUND",
     "subtitle": "We can't seem to find the page you're looking for",
     "backHome": "BACK TO HOME"
+  },
+  "aboutPage": {
+    "heroTitle": "ABOUT",
+    "heroO": true
+  },
+  "awards": {
+    "sectionTag": "AWARDS & RECOGNITION //",
+    "title": "AWARDS",
+    "badge": "*(EXCELLENCE IN DESIGN)",
+    "items": [
+      {
+        "code": "*AWARD 01",
+        "org": "INTERIOR DESIGN COUNCIL",
+        "date": "JULY 18, 2026"
+      },
+      {
+        "code": "*AWARD 02",
+        "org": "INTERNATIONAL DESIGN ORG",
+        "date": "MAY 12, 2025"
+      },
+      {
+        "code": "*AWARD 03",
+        "org": "ARCHITECTURE DESIGN AWARDS",
+        "date": "APRIL 22, 2024"
+      },
+      {
+        "code": "*AWARD 04",
+        "org": "GLOBAL DESIGN AWARDS",
+        "date": "DECEMBER 26, 2023"
+      },
+      {
+        "code": "*AWARD 05",
+        "org": "DESIGN SERVICE AWARDS",
+        "date": "NOVEMBER 16, 2023"
+      }
+    ]
   }
 }
