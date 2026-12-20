@@ -271,5 +271,27 @@
       "success": "Inquiry sent! Our lead architect will reach out shortly.",
       "error": "Failed to send message. Please check Telegram config or try again."
     }
+  },
+  "journal": {
+    "sectionTag": "EXPERT INSIGHTS //",
+    "title": "JOURNAL",
+    "badge": "*(DESIGN CONVERSATIONS)",
+    "articles": [
+      {
+        "date": "JULY 14, 2026",
+        "title": "Luxury Interior Design Trends for Modern Homes",
+        "excerpt": "Exploring quiet luxury palettes, monolithic stone textures, and warm architectural lighting scenarios."
+      },
+      {
+        "date": "JUN 22, 2026",
+        "title": "How to Create Functional Living Spaces Style",
+        "excerpt": "Principles of effortless spatial flow, indoor-outdoor harmony, and ergonomic residential planning."
+      },
+      {
+        "date": "MAY 18, 2026",
+        "title": "Choosing Perfect Materials for a Timeless Interior",
+        "excerpt": "Why natural travertine, brushed timber, and tactile textiles age with grace across decades."
+      }
+    ]
   }
 }
