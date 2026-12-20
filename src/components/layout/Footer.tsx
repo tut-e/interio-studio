@@ -10,7 +10,7 @@ export function Footer() {
       {/* Затемненный фоновый интерьер с камином как в Hero */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/hero-poster.jpg"
+          src="/footer-poster.jpg"
           alt=""
           aria-hidden="true"
           className="w-full h-full object-cover object-center opacity-30"
