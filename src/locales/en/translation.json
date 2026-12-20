@@ -21,13 +21,27 @@
     "terms": "TERMS & CONDITIONS",
     "privacy": "PRIVACY POLICY"
   },
-  "quiz": {
-    "step1_title": "Select Property Type",
-    "apartment": "Apartment / Penthouse",
-    "house": "Private House / Villa",
-    "commercial": "Commercial / Restaurant",
-    "area_label": "Total Area (sq. m)",
-    "estimate_result": "Estimated design project cost:",
-    "submit": "Get Quote via Telegram / WhatsApp"
+  "about": {
+    "topLabel": "HOME RENOVATION //",
+    "yearsRange": "*(2014 - 2026)",
+    "journeyLabel": "OUR JOURNEY //",
+    "manifesto": "Creates elegant interiors that combine timeless design, and everyday functionality, exceptional craftsmanship with lasting quality and excellence.",
+    "stats": [
+      {
+        "label": "YEARS OF EXPERIENCE",
+        "value": "/12+",
+        "desc": "Delivering thoughtful interiors with precision and timeless expertise."
+      },
+      {
+        "label": "COMPLETED PROJECTS",
+        "value": "/2K+",
+        "desc": "Creating beautiful residential and commercial spaces with precision."
+      },
+      {
+        "label": "CLIENT SATISFACTION",
+        "value": "/98%",
+        "desc": "Exceptional service, transparent collaboration, and lasting relationships."
+      }
+    ]
   }
 }
