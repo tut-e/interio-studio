@@ -310,7 +310,7 @@
   },
   "aboutPage": {
     "heroTitle": "О НАС",
-    "heroO": false
+    "heroO": true
   },
   "awards": {
     "sectionTag": "НАГРАДЫ И ПРИЗНАНИЕ //",
