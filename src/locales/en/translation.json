@@ -193,5 +193,36 @@
         "role": "Creative Entrepreneur"
       }
     ]
+  },
+  "faq": {
+    "sectionTag": "FREQUENTLY ASKED //",
+    "title": "INQUIRIES",
+    "badge": "*(KNOW BEFORE YOU START)",
+    "items": [
+      {
+        "question": "How does the design process begin?",
+        "answer": "We begin with a consultation to understand your vision, requirements, timeline, & budget before developing a tailored design strategy with complete clarity and confidence."
+      },
+      {
+        "question": "Do you handle both residential and commercial projects?",
+        "answer": "Yes, we design private residences, apartments, and penthouses as well as commercial environments including executive offices, boutiques, restaurants, and hospitality spaces."
+      },
+      {
+        "question": "Can you work with my existing furniture?",
+        "answer": "Absolutely. We thoughtfully integrate meaningful pieces, art, or heirloom furniture into the new spatial concept, curating finishes and lighting around them."
+      },
+      {
+        "question": "How long does a typical project take?",
+        "answer": "A complete interior design package—including layout planning, 3D visualization, and technical drawings—typically takes between 4 to 10 weeks depending on scale and complexity."
+      },
+      {
+        "question": "Do you provide 3D visualizations?",
+        "answer": "Yes, we create photorealistic 3D visuals for every room so you can preview textures, lighting scenarios, and spatial flow with confidence before construction begins."
+      },
+      {
+        "question": "Can you manage the entire project?",
+        "answer": "Yes, our turnkey project management covers architectural supervision, contractor coordination, procurement, and final styling for a seamless handover."
+      }
+    ]
   }
 }
