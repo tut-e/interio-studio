@@ -106,6 +106,16 @@ export const PROJECTS_DATA: ProjectEntry[] = [
 ];
 
 // Функция получения проекта по slug с фолбэком на базовый шаблон для остальных 5 проектов из каталога
+// Сопоставление slug каждого из 6 проектов с номером его файлов (1..6)
+const SLUG_TO_INDEX: Record<string, number> = {
+  "modern-luxury-residence": 1,
+  "luxury-penthouse-design": 2,
+  "executive-office-workspace": 3,
+  "modern-retail-showroom": 4,
+  "boutique-cafe-interior": 5,
+  "contemporary-villa-interior": 6,
+};
+
 export function getProjectBySlug(
   slug: string | undefined,
   catalogFallback?: {
@@ -116,16 +126,32 @@ export function getProjectBySlug(
     img: string;
   },
 ): ProjectEntry {
-  const exact = PROJECTS_DATA.find((p) => p.slug === slug);
-  if (exact) return exact;
-
   const base = PROJECTS_DATA[0];
-  if (!catalogFallback) return base;
+  const currentSlug = slug || base.slug;
+  const num = SLUG_TO_INDEX[currentSlug] || 1;
+
+  // Автоматически формируем пути под номер кейса (detail-overview-1..6.jpg и т.д.)
+  const mediaPaths = {
+    heroImg: catalogFallback?.img || `/projects/project-${num}.jpg`,
+    overviewImg: `/projects/detail-overview-${num}.jpg`,
+    challengeImg: `/projects/detail-challenge-${num}.jpg`,
+    beforeImg: `/projects/detail-before-${num}.jpg`,
+    afterImg: `/projects/detail-after-${num}.jpg`,
+  };
+
+  const exact = PROJECTS_DATA.find((p) => p.slug === currentSlug);
+  if (exact) {
+    return { ...exact, ...mediaPaths };
+  }
+
+  if (!catalogFallback) {
+    return { ...base, ...mediaPaths };
+  }
 
   return {
     ...base,
     slug: catalogFallback.slug,
-    heroImg: catalogFallback.img,
+    ...mediaPaths,
     en: {
       ...base.en,
       title: catalogFallback.title.toUpperCase(),
