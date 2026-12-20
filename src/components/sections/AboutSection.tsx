@@ -102,7 +102,7 @@ export function AboutSection() {
       id="about"
       className="relative w-full bg-[#F3F3F3] text-[#111111] px-4 sm:px-8 overflow-hidden"
     >
-      <div className="max-w-[1600px] mx-auto border-x border-black/[0.08] py-12 sm:py-16 lg:py-24">
+      <div className="max-w-[1600px] mx-auto py-12 sm:py-16 lg:py-24">
         {/* Верхняя строка: HOME RENOVATION // и *(2014 - 2026) */}
         <div className="px-4 sm:px-6 flex items-center justify-between text-[10px] sm:text-[11px] font-medium tracking-[0.12em] text-zinc-500 uppercase mb-6">
           <span>{t("about.topLabel")}</span>

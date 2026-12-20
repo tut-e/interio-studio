@@ -6,12 +6,29 @@ import { InterioWordmark } from "../ui/InterioWordmark";
 export function Header() {
   const { t, i18n } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isLightSurface, setIsLightSurface] = useState(false);
 
   const currentLang = i18n.language?.startsWith("en") ? "en" : "ru";
 
   const toggleLanguage = () => {
     i18n.changeLanguage(currentLang === "ru" ? "en" : "ru");
   };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      // Переключаем тему шапки, когда заканчивается темный Hero-блок
+      const threshold = window.innerHeight - 60;
+      setIsLightSurface(window.scrollY >= threshold);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -30,26 +47,48 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 px-4 sm:px-8">
-        <div className="max-w-[1600px] mx-auto border-x border-white/10 py-6 px-4 sm:px-6 flex items-center justify-between gap-8">
+      <header
+        className={`fixed top-0 left-0 right-0 z-40 px-4 sm:px-8 transition-colors duration-300 ${
+          isLightSurface
+            ? "bg-[#F3F3F3]/85 backdrop-blur-md border-b border-black/[0.08]"
+            : "bg-transparent"
+        }`}
+      >
+        <div
+          className={`max-w-[1600px] mx-auto py-5 sm:py-6 px-4 sm:px-6 flex items-center justify-between gap-8 transition-colors duration-300 ${
+            isLightSurface ? "" : "border-x border-white/10"
+          }`}
+        >
           {/* Единая равномерная строка: Логотип + все пункты навигации */}
           <div className="flex items-center justify-between flex-1 lg:pr-16 xl:pr-24">
             <a
               href="#"
-              className="inline-flex items-start text-xs sm:text-sm font-semibold tracking-[0.08em] text-white uppercase shrink-0"
+              className={`inline-flex items-start text-xs sm:text-sm font-semibold tracking-[0.08em] uppercase shrink-0 transition-colors duration-300 ${
+                isLightSurface ? "text-[#111111]" : "text-white"
+              }`}
             >
               <span>INTERIO</span>
-              <span className="text-[11px] leading-none ml-0.5 -mt-0.5 font-normal text-white/85">
+              <span
+                className={`text-[7px] leading-none ml-[1px] mt-[1px] font-normal transition-colors duration-300 ${
+                  isLightSurface ? "text-black/70" : "text-white/85"
+                }`}
+              >
                 ®
               </span>
             </a>
 
-            <nav className="hidden lg:contents text-[11px] tracking-[0.14em] text-white/80 uppercase">
+            <nav
+              className={`hidden lg:contents text-[11px] tracking-[0.14em] uppercase transition-colors duration-300 ${
+                isLightSurface ? "text-black/75" : "text-white/80"
+              }`}
+            >
               {menuLinks.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  className="hover:text-white transition-colors"
+                  className={`transition-colors ${
+                    isLightSurface ? "hover:text-black" : "hover:text-white"
+                  }`}
                 >
                   {item.label}
                 </a>
@@ -61,7 +100,11 @@ export function Header() {
           <div className="flex items-center gap-5 shrink-0">
             <button
               onClick={toggleLanguage}
-              className="text-[11px] tracking-[0.14em] text-white/60 hover:text-white transition-colors uppercase cursor-pointer"
+              className={`text-[11px] tracking-[0.14em] uppercase cursor-pointer transition-colors duration-300 ${
+                isLightSurface
+                  ? "text-black/60 hover:text-black"
+                  : "text-white/60 hover:text-white"
+              }`}
               title="Switch language"
             >
               {currentLang === "ru" ? "EN" : "RU"}
@@ -73,8 +116,20 @@ export function Header() {
               aria-label="Open menu"
             >
               <div className="w-7 flex flex-col gap-[6px]">
-                <span className="h-[1.5px] w-full bg-white group-hover:bg-white/70 transition-colors" />
-                <span className="h-[1.5px] w-full bg-white group-hover:bg-white/70 transition-colors" />
+                <span
+                  className={`h-[1.5px] w-full transition-colors duration-300 ${
+                    isLightSurface
+                      ? "bg-[#111111] group-hover:bg-black/60"
+                      : "bg-white group-hover:bg-white/70"
+                  }`}
+                />
+                <span
+                  className={`h-[1.5px] w-full transition-colors duration-300 ${
+                    isLightSurface
+                      ? "bg-[#111111] group-hover:bg-black/60"
+                      : "bg-white group-hover:bg-white/70"
+                  }`}
+                />
               </div>
             </button>
           </div>
@@ -99,7 +154,7 @@ export function Header() {
                   className="inline-flex items-start text-xs sm:text-sm font-semibold tracking-[0.08em] text-white uppercase"
                 >
                   <span>INTERIO</span>
-                  <span className="text-[11px] leading-none ml-0.5 -mt-0.5 font-normal text-white/85">
+                  <span className="text-[7px] leading-none ml-[1px] mt-[1px] font-normal text-white/85">
                     ®
                   </span>
                 </a>
@@ -181,14 +236,6 @@ export function Header() {
                       playsInline
                       className="w-full h-full object-cover opacity-65"
                     />
-                    <video
-                      src="/hero-interior.mp4"
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      className="w-full h-full object-cover opacity-65"
-                    />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
                     <div className="absolute bottom-4 left-4 right-4">
                       <InterioWordmark size="preview" />
@@ -229,7 +276,7 @@ export function Header() {
               <div className="py-5 px-6 flex items-center justify-between">
                 <div className="flex items-center gap-4">
                   <a
-                    href="https://t.me/@react_leads_bot"
+                    href="https://t.me"
                     target="_blank"
                     rel="noreferrer"
                     className="hover:text-white transition-colors"
