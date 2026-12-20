@@ -43,5 +43,37 @@
         "desc": "Exceptional service, transparent collaboration, and lasting relationships."
       }
     ]
+  },
+  "services": {
+    "sectionTag": "WHAT WE DELIVER //",
+    "title": "SERVICES",
+    "badge": "*(CREATIVE SOLUTIONS)",
+    "items": [
+      {
+        "left": "Residential",
+        "right": "Interior",
+        "desc": "Timeless, functional homes crafted with exceptional quality for comfortable modern living."
+      },
+      {
+        "left": "Commercial",
+        "right": "Interior",
+        "desc": "Creative workspaces, retail, restaurants, hospitality spaces elevating customer experiences."
+      },
+      {
+        "left": "Space",
+        "right": "Planning",
+        "desc": "Optimised layouts that maximise functionality, best movement, comfort, visual harmony."
+      },
+      {
+        "left": "Furniture &",
+        "right": "Material",
+        "desc": "Curated furniture, lighting, textures, finishes, décor to complement your design vision."
+      },
+      {
+        "left": "Project",
+        "right": "Management",
+        "desc": "Complete coordination from concept to installation, ensuring seamless execution."
+      }
+    ]
   }
 }

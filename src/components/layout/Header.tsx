@@ -16,9 +16,19 @@ export function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      // Переключаем тему шапки, когда заканчивается темный Hero-блок
-      const threshold = window.innerHeight - 60;
-      setIsLightSurface(window.scrollY >= threshold);
+      const aboutEl = document.getElementById("about");
+      const servicesEl = document.getElementById("services");
+      const headerOffset = 60;
+
+      if (aboutEl && servicesEl) {
+        const aboutTop = aboutEl.getBoundingClientRect().top;
+        const servicesTop = servicesEl.getBoundingClientRect().top;
+        setIsLightSurface(
+          aboutTop <= headerOffset && servicesTop > headerOffset,
+        );
+      } else {
+        setIsLightSurface(window.scrollY >= window.innerHeight - headerOffset);
+      }
     };
 
     handleScroll();
