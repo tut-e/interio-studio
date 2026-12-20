@@ -384,5 +384,41 @@
         "title": "Contemporary Villa Interior"
       }
     ]
+  },
+  "blogPage": {
+    "heroTitle": "BLOG",
+    "ratingCaption": "TRUSTED BY 5K+ MONTHLY READERS",
+    "articles": [
+      {
+        "slug": "luxury-interior-design-trends",
+        "date": "JULY 14, 2026",
+        "title": "Luxury Interior Design Trends for Modern Homes"
+      },
+      {
+        "slug": "functional-living-spaces-style",
+        "date": "JUN 22, 2026",
+        "title": "How to Create Functional Living Spaces Style"
+      },
+      {
+        "slug": "choosing-perfect-materials",
+        "date": "MAY 18, 2026",
+        "title": "Choosing Perfect Materials for a Timeless Interior"
+      },
+      {
+        "slug": "designing-timeless-spaces",
+        "date": "APRIL 12, 2026",
+        "title": "Designing Timeless Spaces for Modern Living"
+      },
+      {
+        "slug": "interiors-stand-test-of-time",
+        "date": "MARCH 17, 2026",
+        "title": "Creating Interiors That Stand the Test of Time"
+      },
+      {
+        "slug": "crafting-interiors-design-character",
+        "date": "FEBRUARY 12, 2026",
+        "title": "Crafting Interiors with Timeless Design Character"
+      }
+    ]
   }
 }

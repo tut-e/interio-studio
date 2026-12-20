@@ -15,6 +15,8 @@ interface PageHeroProps {
   bgPoster?: string;
   bgVideo?: string;
   stylizeO?: boolean;
+  ratingCaption?: string;
+  showAvatars?: boolean;
 }
 
 export function PageHero({
@@ -22,6 +24,8 @@ export function PageHero({
   bgPoster = "/about-hero.jpg",
   bgVideo,
   stylizeO = true,
+  ratingCaption,
+  showAvatars = true,
 }: PageHeroProps) {
   const { t } = useTranslation();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -70,24 +74,30 @@ export function PageHero({
       </span>
 
       <div className="flex items-center gap-3.5 pt-1">
-        <div className="flex -space-x-2 shrink-0">
-          {CLIENT_AVATARS.map((src, idx) => (
-            <img
-              key={idx}
-              src={src}
-              alt={`Client ${idx + 1}`}
-              className="w-6 h-6 rounded-full border border-black/90 object-cover bg-zinc-800"
-            />
-          ))}
-        </div>
+        {showAvatars && (
+          <div className="flex -space-x-2 shrink-0">
+            {CLIENT_AVATARS.map((src, idx) => (
+              <img
+                key={idx}
+                src={src}
+                alt={`Client ${idx + 1}`}
+                className="w-6 h-6 rounded-full border border-black/90 object-cover bg-zinc-800"
+              />
+            ))}
+          </div>
+        )}
 
-        <div className="text-left">
-          <div className="flex items-center gap-1.5 text-[11px] font-medium text-white leading-tight">
+        <div className={showAvatars ? "text-left" : "text-center"}>
+          <div
+            className={`flex items-center gap-1.5 text-[11px] font-medium text-white leading-tight ${
+              showAvatars ? "" : "justify-center"
+            }`}
+          >
             <span className="tracking-tight text-white">★★★★★</span>
             <span>{t("hero.rating")}</span>
           </div>
           <p className="text-[8.5px] tracking-[0.08em] text-white/65 uppercase mt-0.5 leading-tight">
-            {t("hero.ratingCaption")}
+            {ratingCaption || t("hero.ratingCaption")}
           </p>
         </div>
       </div>
