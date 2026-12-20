@@ -58,8 +58,59 @@ export function PageHero({
     );
   };
 
+  const ratingCard = (
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: 0.15 }}
+      className="relative w-full border-y border-white/10 py-4 px-5 sm:px-6 flex items-center justify-center gap-4"
+    >
+      <span className="absolute top-1.5 left-4 text-[6px] leading-none text-white/35">
+        ▪▪
+      </span>
+
+      <div className="flex items-center gap-3.5 pt-1">
+        <div className="flex -space-x-2 shrink-0">
+          {CLIENT_AVATARS.map((src, idx) => (
+            <img
+              key={idx}
+              src={src}
+              alt={`Client ${idx + 1}`}
+              className="w-6 h-6 rounded-full border border-black/90 object-cover bg-zinc-800"
+            />
+          ))}
+        </div>
+
+        <div className="text-left">
+          <div className="flex items-center gap-1.5 text-[11px] font-medium text-white leading-tight">
+            <span className="tracking-tight text-white">★★★★★</span>
+            <span>{t("hero.rating")}</span>
+          </div>
+          <p className="text-[8.5px] tracking-[0.08em] text-white/65 uppercase mt-0.5 leading-tight">
+            {t("hero.ratingCaption")}
+          </p>
+        </div>
+      </div>
+
+      <span className="absolute bottom-1.5 right-4 text-[6px] leading-none text-white/35">
+        ▪▪
+      </span>
+    </motion.div>
+  );
+
+  const titleHeading = (
+    <motion.h1
+      initial={{ opacity: 0, y: 22 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+      className="font-sans font-bold tracking-[-0.03em] leading-[1.05] text-white text-[11vw] sm:text-[10vw] xl:text-[144px] select-none px-4 break-words"
+    >
+      {renderStylizedTitle(title)}
+    </motion.h1>
+  );
+
   return (
-    <section className="relative w-full min-h-screen bg-[#09090B] text-white px-4 sm:px-8 pb-16 sm:pb-24 flex flex-col justify-between overflow-hidden">
+    <section className="relative w-full min-h-screen bg-[#09090B] text-white px-4 sm:px-8 pb-8 sm:pb-12 lg:pb-24 flex flex-col justify-between overflow-hidden">
       {/* Фоновое видео с мгновенной картинкой-заглушкой */}
       <motion.div
         initial={{ scale: 1.06, opacity: 0 }}
@@ -103,66 +154,30 @@ export function PageHero({
         <div className="max-w-[1600px] h-full mx-auto border-x border-white/10" />
       </div>
 
-      {/* Верхняя зона: вертикальные линии сужены ближе к центру вокруг карточки рейтинга */}
-      <div className="relative z-20 max-w-[1600px] w-full mx-auto flex-1 flex">
-        {/* Левая область */}
-        <div className="hidden lg:block flex-1 border-r border-white/10" />
-
-        {/* Центральная зона: карточка рейтинга задаёт точное расстояние между линиями */}
-        <div className="w-full lg:w-[440px] xl:w-[480px] flex flex-col justify-end pt-28">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="relative w-full border-y border-white/10 py-4 px-5 sm:px-6 flex items-center justify-center gap-4"
-          >
-            <span className="absolute top-1.5 left-4 text-[6px] leading-none text-white/35">
-              ▪▪
-            </span>
-
-            <div className="flex items-center gap-3.5 pt-1">
-              <div className="flex -space-x-2 shrink-0">
-                {CLIENT_AVATARS.map((src, idx) => (
-                  <img
-                    key={idx}
-                    src={src}
-                    alt={`Client ${idx + 1}`}
-                    className="w-6 h-6 rounded-full border border-black/90 object-cover bg-zinc-800"
-                  />
-                ))}
-              </div>
-
-              <div className="text-left">
-                <div className="flex items-center gap-1.5 text-[11px] font-medium text-white leading-tight">
-                  <span className="tracking-tight text-white">★★★★★</span>
-                  <span>{t("hero.rating")}</span>
-                </div>
-                <p className="text-[8.5px] tracking-[0.08em] text-white/65 uppercase mt-0.5 leading-tight">
-                  {t("hero.ratingCaption")}
-                </p>
-              </div>
-            </div>
-
-            <span className="absolute bottom-1.5 right-4 text-[6px] leading-none text-white/35">
-              ▪▪
-            </span>
-          </motion.div>
-        </div>
-
-        {/* Правая область */}
-        <div className="hidden lg:block flex-1 border-l border-white/10" />
+      {/* МОБИЛЬНАЯ ВЕРСИЯ: Заголовок сверху под шапкой */}
+      <div className="relative z-20 max-w-[1600px] w-full mx-auto pt-24 lg:hidden text-center">
+        {titleHeading}
       </div>
 
-      {/* Нижняя зона: гигантский заголовок */}
-      <div className="relative z-20 max-w-[1600px] w-full mx-auto pt-8 sm:pt-12 text-center">
-        <motion.h1
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="font-sans font-bold tracking-[-0.03em] leading-none text-white text-[13vw] sm:text-[11vw] xl:text-[152px] select-none"
-        >
-          {renderStylizedTitle(title)}
-        </motion.h1>
+      {/* МОБИЛЬНАЯ ВЕРСИЯ: Карточка рейтинга внизу экрана */}
+      <div className="relative z-20 max-w-[1600px] w-full mx-auto mt-auto lg:hidden">
+        {ratingCard}
+      </div>
+
+      {/* ДЕСКТОПНАЯ ВЕРСИЯ: Линии от самого верха до карточки рейтинга */}
+      <div className="hidden lg:flex relative z-20 max-w-[1600px] w-full mx-auto flex-1">
+        <div className="flex-1 border-r border-white/10" />
+
+        <div className="w-[440px] xl:w-[480px] flex flex-col justify-end pt-28">
+          {ratingCard}
+        </div>
+
+        <div className="flex-1 border-l border-white/10" />
+      </div>
+
+      {/* ДЕСКТОПНАЯ ВЕРСИЯ: Гигантский заголовок внизу */}
+      <div className="hidden lg:block relative z-20 max-w-[1600px] w-full mx-auto pt-12 text-center">
+        {titleHeading}
       </div>
     </section>
   );
