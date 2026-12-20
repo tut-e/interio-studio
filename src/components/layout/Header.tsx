@@ -174,6 +174,15 @@ export function Header() {
                   <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/10 bg-graphite">
                     <video
                       src="/hero-interior.mp4"
+                      poster="/hero-poster.jpg"
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      className="w-full h-full object-cover opacity-65"
+                    />
+                    <video
+                      src="/hero-interior.mp4"
                       autoPlay
                       loop
                       muted

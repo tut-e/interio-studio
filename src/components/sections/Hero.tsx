@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { motion } from "motion/react";
 import { InterioWordmark } from "../ui/InterioWordmark";
+import { useState, useRef, useEffect } from "react";
 
 const CLIENT_AVATARS = [
   "/avatars/client-1.jpg",
@@ -69,22 +70,46 @@ export function Hero() {
     </motion.div>
   );
 
+  const [videoReady, setVideoReady] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = true;
+    video.play().catch(() => {
+      // Если браузер заблокировал автоплей (например, режим энергосбережения), останется статичный постер
+    });
+  }, []);
+
   return (
     <section className="relative min-h-screen w-full bg-[#070709] text-white px-4 sm:px-8 flex flex-col justify-between overflow-hidden">
-      {/* Затемненное фоновое видео интерьера */}
+      {/* Затемненное фоновое видео интерьера с мгновенной картинкой-заглушкой */}
       <motion.div
         initial={{ scale: 1.06, opacity: 0 }}
         animate={{ scale: 1, opacity: 0.48 }}
         transition={{ duration: 1.5, ease: "easeOut" }}
         className="absolute inset-0 z-0"
       >
+        <img
+          src="/hero-poster.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
         <video
+          ref={videoRef}
           src="/hero-interior.mp4"
+          poster="/hero-poster.jpg"
           autoPlay
           loop
           muted
           playsInline
-          className="w-full h-full object-cover object-center"
+          preload="auto"
+          onPlaying={() => setVideoReady(true)}
+          className={`relative w-full h-full object-cover object-center transition-opacity duration-700 ${
+            videoReady ? "opacity-100" : "opacity-0"
+          }`}
         />
         <div className="absolute inset-0 bg-black/40" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-transparent to-black/85" />
