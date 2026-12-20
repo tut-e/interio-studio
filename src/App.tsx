@@ -5,6 +5,7 @@ import { AboutPage } from "./pages/AboutPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
 import { ProjectDetailPage } from "./pages/ProjectDetailPage";
 import { BlogPage } from "./pages/BlogPage";
+import { BlogDetailPage } from "./pages/BlogDetailPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
 export function App() {
@@ -48,6 +49,14 @@ export function App() {
           element={
             <PageLayout>
               <BlogPage />
+            </PageLayout>
+          }
+        />
+        <Route
+          path="/blog/:slug"
+          element={
+            <PageLayout>
+              <BlogDetailPage />
             </PageLayout>
           }
         />
