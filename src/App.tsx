@@ -1,4 +1,5 @@
 import { Header } from "./components/layout/Header";
+import { Footer } from "./components/layout/Footer";
 import { Hero } from "./components/sections/Hero";
 import { AboutSection } from "./components/sections/AboutSection";
 import { ServicesSection } from "./components/sections/ServicesSection";
@@ -27,6 +28,7 @@ export function App() {
         <div id="contact" />
         <ConsultationSection />
       </main>
+      <Footer />
     </div>
   );
 }

@@ -293,5 +293,14 @@
         "excerpt": "Why natural travertine, brushed timber, and tactile textiles age with grace across decades."
       }
     ]
+  },
+  "footer": {
+    "about": "ABOUT",
+    "project": "PROJECT",
+    "blog": "BLOG",
+    "contact": "CONTACT",
+    "rights": "© 2026 ALL RIGHTS RESERVED",
+    "terms": "TERMS & CONDITIONS",
+    "privacy": "PRIVACY POLICY"
   }
 }
