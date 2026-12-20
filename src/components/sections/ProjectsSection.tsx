@@ -42,6 +42,7 @@ export function ProjectsSection() {
   return (
     <section
       id="portfolio"
+      data-theme="light"
       className="relative w-full bg-[#F5F5F5] text-[#111111] py-20 sm:py-28 lg:py-32 overflow-hidden"
     >
       {/* Верхняя шапка секции */}

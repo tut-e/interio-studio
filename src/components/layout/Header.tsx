@@ -16,14 +16,12 @@ export function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const headerOffset = 60;
-      const lightSectionIds = ["about", "portfolio", "experts", "testimonials"];
+      const headerMidY = 36;
+      const lightSections = document.querySelectorAll('[data-theme="light"]');
 
-      const isOverLight = lightSectionIds.some((id) => {
-        const el = document.getElementById(id);
-        if (!el) return false;
+      const isOverLight = Array.from(lightSections).some((el) => {
         const rect = el.getBoundingClientRect();
-        return rect.top <= headerOffset && rect.bottom > headerOffset;
+        return rect.top <= headerMidY && rect.bottom >= headerMidY;
       });
 
       setIsLightSurface(isOverLight);
@@ -31,9 +29,15 @@ export function Header() {
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
+    document.addEventListener("scroll", handleScroll, {
+      passive: true,
+      capture: true,
+    });
     window.addEventListener("resize", handleScroll, { passive: true });
+
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      document.removeEventListener("scroll", handleScroll, { capture: true });
       window.removeEventListener("resize", handleScroll);
     };
   }, []);

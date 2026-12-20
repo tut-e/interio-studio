@@ -60,6 +60,7 @@ export function ExpertsSection() {
   return (
     <section
       id="experts"
+      data-theme="light"
       className="relative w-full bg-[#F5F5F5] text-[#111111] py-20 sm:py-28 lg:py-32 px-4 sm:px-8 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto">

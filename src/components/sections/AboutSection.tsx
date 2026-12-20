@@ -137,6 +137,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
+      data-theme="light"
       className="relative w-full bg-[#F3F3F3] text-[#111111] px-4 sm:px-8 overflow-hidden"
     >
       <div className="max-w-[1600px] mx-auto py-12 sm:py-16 lg:py-24">

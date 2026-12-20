@@ -40,6 +40,7 @@ export function TestimonialsSection() {
   return (
     <section
       id="testimonials"
+      data-theme="light"
       className="relative w-full bg-[#F5F5F5] text-[#111111] py-20 sm:py-28 lg:py-32 px-4 sm:px-8 border-t border-black/[0.06] overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto">
