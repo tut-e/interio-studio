@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "motion/react";
 
@@ -94,8 +94,45 @@ const PARTNER_LOGOS = [
 export function AboutSection() {
   const { t } = useTranslation();
   const [woodImgError, setWoodImgError] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const carouselRef = useRef<HTMLDivElement>(null);
 
   const stats = t("about.stats", { returnObjects: true }) as StatItem[];
+
+  const handleCarouselScroll = () => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll <= 0) return;
+    const progress = el.scrollLeft / maxScroll;
+    const index = Math.round(progress * (PARTNER_LOGOS.length - 1));
+    setActiveSlide(index);
+  };
+
+  const scrollToSlide = (index: number) => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const card = el.children[index] as HTMLElement | undefined;
+    if (card) {
+      el.scrollTo({
+        left: card.offsetLeft - el.offsetLeft,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  useEffect(() => {
+    if (isPaused) return;
+
+    const timer = window.setInterval(() => {
+      if (window.innerWidth >= 1024) return;
+      const nextIndex = (activeSlide + 1) % PARTNER_LOGOS.length;
+      scrollToSlide(nextIndex);
+    }, 3000);
+
+    return () => window.clearInterval(timer);
+  }, [activeSlide, isPaused]);
 
   return (
     <section
@@ -111,34 +148,59 @@ export function AboutSection() {
           </span>
         </div>
 
-        {/* Полоса из 5 белых карточек с логотипами партнеров */}
+        {/* Полоса логотипов: свайп-карусель с автопрокруткой на мобильных и сетка 5 колонок на десктопе */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
-          className="px-4 sm:px-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"
+          className="px-4 sm:px-6"
         >
-          {PARTNER_LOGOS.map((partner) => (
-            <div
-              key={partner.name}
-              className="bg-white rounded-md h-24 sm:h-28 px-6 flex items-center justify-center shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:shadow-md transition-shadow duration-300"
-            >
-              {partner.render()}
-            </div>
-          ))}
+          <div
+            ref={carouselRef}
+            onScroll={handleCarouselScroll}
+            onTouchStart={() => setIsPaused(true)}
+            onTouchEnd={() => setIsPaused(false)}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            className="flex lg:grid lg:grid-cols-5 gap-3 sm:gap-4 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+          >
+            {PARTNER_LOGOS.map((partner) => (
+              <div
+                key={partner.name}
+                className="shrink-0 w-[68%] sm:w-[42%] lg:w-auto snap-start bg-white rounded-md h-24 sm:h-28 px-6 flex items-center justify-center shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:shadow-md transition-shadow duration-300"
+              >
+                {partner.render()}
+              </div>
+            ))}
+          </div>
+
+          {/* Индикаторы-точки для мобильной карусели */}
+          <div className="flex lg:hidden items-center justify-center gap-2 mt-4">
+            {PARTNER_LOGOS.map((partner, idx) => (
+              <button
+                key={partner.name}
+                type="button"
+                onClick={() => scrollToSlide(idx)}
+                aria-label={`Slide ${idx + 1}`}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  activeSlide === idx
+                    ? "w-5 bg-[#111111]"
+                    : "w-1.5 bg-black/20 hover:bg-black/40"
+                }`}
+              />
+            ))}
+          </div>
         </motion.div>
 
         {/* Центральный блок: слева OUR JOURNEY //, справа 3D INTERIO и манифест */}
         <div className="px-4 sm:px-6 pt-20 sm:pt-28 lg:pt-36 pb-16 sm:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-start">
-          {/* Левая колонка (4 из 12) */}
           <div className="lg:col-span-4 pt-2">
             <span className="text-[10px] sm:text-[11px] font-medium tracking-[0.12em] text-zinc-500 uppercase">
               {t("about.journeyLabel")}
             </span>
           </div>
 
-          {/* Правая колонка (8 из 12) */}
           <div className="lg:col-span-8">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -184,7 +246,6 @@ export function AboutSection() {
                 transition={{ duration: 0.65, delay: idx * 0.12 }}
                 className="bg-white rounded-md p-6 sm:p-8 min-h-[260px] sm:min-h-[310px] flex flex-col justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
               >
-                {/* Верх карточки: заголовок + 3 микро-точки справа */}
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] sm:text-[11px] font-medium tracking-[0.1em] text-zinc-500 uppercase">
                     {item.label}
@@ -194,7 +255,6 @@ export function AboutSection() {
                   </span>
                 </div>
 
-                {/* Низ карточки: крупная цифра со слэшем и подпись */}
                 <div className="pt-12">
                   <div className="text-5xl sm:text-6xl lg:text-[68px] font-medium tracking-[-0.04em] leading-none text-[#111111] mb-4">
                     {item.value}
