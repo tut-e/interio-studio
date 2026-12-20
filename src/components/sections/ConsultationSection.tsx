@@ -77,7 +77,12 @@ export function ConsultationSection() {
         throw new Error("Telegram credentials missing in .env");
       }
 
-      const res = await fetch(`https://telegram.org/${botToken}/sendMessage`, {
+      const apiUrl = [
+        "https://telegram.org",
+        `/bot${botToken}`,
+        "/sendMessage",
+      ].join("");
+      const res = await fetch(apiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -153,8 +158,8 @@ export function ConsultationSection() {
 
       {/* Основная 2-колоночная зона */}
       <div className="relative z-20 max-w-[1440px] w-full mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-0 flex-1 items-end">
-        {/* Левая колонка: Огромный полупрозрачный логотип INTERIO® + портрет специалиста с бейджем */}
-        <div className="relative flex flex-col justify-end items-center lg:items-start pt-8 lg:pt-0 order-2 lg:order-1">
+        {/* Левая колонка: Огромный полупрозрачный логотип INTERIO® + портрет специалиста (только на десктопе) */}
+        <div className="hidden lg:flex relative flex-col justify-end items-start pt-0 order-1">
           {/* Фоновая полупрозрачная надпись INTERIO® */}
           <div
             aria-hidden="true"
