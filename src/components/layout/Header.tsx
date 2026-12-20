@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "motion/react";
 import { InterioWordmark } from "../ui/InterioWordmark";
 
 export function Header() {
   const { t, i18n } = useTranslation();
+  const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isLightSurface, setIsLightSurface] = useState(false);
 
@@ -27,7 +29,8 @@ export function Header() {
       setIsLightSurface(isOverLight);
     };
 
-    handleScroll();
+    // Небольшая задержка при смене страницы, чтобы DOM новой страницы успел смонтироваться
+    const rafId = requestAnimationFrame(handleScroll);
     window.addEventListener("scroll", handleScroll, { passive: true });
     document.addEventListener("scroll", handleScroll, {
       passive: true,
@@ -36,11 +39,12 @@ export function Header() {
     window.addEventListener("resize", handleScroll, { passive: true });
 
     return () => {
+      cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("scroll", handleScroll, { capture: true });
       window.removeEventListener("resize", handleScroll);
     };
-  }, []);
+  }, [location.pathname]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -50,11 +54,11 @@ export function Header() {
   }, [menuOpen]);
 
   const menuLinks = [
-    { label: t("nav.about"), href: "#about" },
-    { label: t("nav.projects"), href: "#portfolio" },
-    { label: t("nav.services"), href: "#services" },
-    { label: t("nav.calculator"), href: "#calculator" },
-    { label: t("nav.contact"), href: "#contact" },
+    { label: t("nav.about"), to: "/about" },
+    { label: t("nav.projects"), to: "/projects" },
+    { label: t("nav.services"), to: "/blog" },
+    { label: t("nav.calculator"), to: "/#calculator" },
+    { label: t("nav.contact"), to: "/contact" },
   ];
 
   return (
@@ -73,8 +77,8 @@ export function Header() {
         >
           {/* Единая равномерная строка: Логотип + все пункты навигации */}
           <div className="flex items-center justify-between flex-1 lg:pr-16 xl:pr-24">
-            <a
-              href="#"
+            <Link
+              to="/"
               className={`inline-flex items-start text-xs sm:text-sm font-semibold tracking-[0.08em] uppercase shrink-0 transition-colors duration-300 ${
                 isLightSurface ? "text-[#111111]" : "text-white"
               }`}
@@ -87,7 +91,7 @@ export function Header() {
               >
                 ®
               </span>
-            </a>
+            </Link>
 
             <nav
               className={`hidden lg:contents text-[11px] tracking-[0.14em] uppercase transition-colors duration-300 ${
@@ -95,15 +99,15 @@ export function Header() {
               }`}
             >
               {menuLinks.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
+                <Link
+                  key={item.to}
+                  to={item.to}
                   className={`transition-colors ${
                     isLightSurface ? "hover:text-black" : "hover:text-white"
                   }`}
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
             </nav>
           </div>
@@ -160,8 +164,8 @@ export function Header() {
           >
             <div className="max-w-[1600px] w-full mx-auto flex-1 grid grid-cols-1 lg:grid-cols-4 border-x border-white/10">
               <div className="p-6 lg:border-r border-white/10 flex items-start justify-between">
-                <a
-                  href="#"
+                <Link
+                  to="/"
                   onClick={() => setMenuOpen(false)}
                   className="inline-flex items-start text-xs sm:text-sm font-semibold tracking-[0.08em] text-white uppercase"
                 >
@@ -169,7 +173,7 @@ export function Header() {
                   <span className="text-[7px] leading-none ml-[1px] mt-[1px] font-normal text-white/85">
                     ®
                   </span>
-                </a>
+                </Link>
 
                 <button
                   onClick={() => setMenuOpen(false)}
@@ -191,17 +195,20 @@ export function Header() {
               <div className="lg:border-r border-white/10 flex flex-col justify-center py-8 lg:py-0">
                 <nav className="flex flex-col border-t border-white/10">
                   {menuLinks.map((item, idx) => (
-                    <motion.a
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setMenuOpen(false)}
+                    <motion.div
+                      key={item.to}
                       initial={{ opacity: 0, x: -16 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.08 * idx, duration: 0.4 }}
-                      className="px-6 py-5 border-b border-white/10 text-xl sm:text-2xl font-normal tracking-[0.04em] text-white/90 hover:text-white hover:bg-white/[0.03] transition-colors uppercase"
                     >
-                      {item.label}
-                    </motion.a>
+                      <Link
+                        to={item.to}
+                        onClick={() => setMenuOpen(false)}
+                        className="block px-6 py-5 border-b border-white/10 text-xl sm:text-2xl font-normal tracking-[0.04em] text-white/90 hover:text-white hover:bg-white/[0.03] transition-colors uppercase"
+                      >
+                        {item.label}
+                      </Link>
+                    </motion.div>
                   ))}
                 </nav>
               </div>
@@ -264,24 +271,24 @@ export function Header() {
               </div>
 
               <div className="py-5 px-6 lg:border-r border-white/10 flex items-center justify-between">
-                <a
-                  href="#terms"
+                <Link
+                  to="/terms"
                   onClick={() => setMenuOpen(false)}
                   className="hover:text-white transition-colors"
                 >
                   {t("menu.terms")}
-                </a>
+                </Link>
                 <span className="text-[7px] text-white/30">▪▪</span>
               </div>
 
               <div className="py-5 px-6 sm:border-r border-white/10 flex items-center justify-between">
-                <a
-                  href="#privacy"
+                <Link
+                  to="/privacy"
                   onClick={() => setMenuOpen(false)}
                   className="hover:text-white transition-colors"
                 >
                   {t("menu.privacy")}
-                </a>
+                </Link>
                 <span className="text-[7px] text-white/30">▪▪▪</span>
               </div>
 
@@ -296,7 +303,9 @@ export function Header() {
                     TELEGRAM
                   </a>
                   <a
-                    href="#instagram"
+                    href="https://instagram.com"
+                    target="_blank"
+                    rel="noreferrer"
                     className="hover:text-white transition-colors"
                   >
                     INSTAGRAM

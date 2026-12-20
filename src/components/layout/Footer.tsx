@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { motion } from "motion/react";
 import { InterioWordmark } from "../ui/InterioWordmark";
@@ -10,7 +11,7 @@ export function Footer() {
       {/* Затемненный фоновый интерьер с камином как в Hero */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/footer-poster.jpg"
+          src="/hero-poster.jpg"
           alt=""
           aria-hidden="true"
           className="w-full h-full object-cover object-center opacity-30"
@@ -39,8 +40,8 @@ export function Footer() {
         {/* Шахматная навигационная сетка: границы есть ТОЛЬКО у ячеек со ссылками */}
         <div className="grid grid-cols-2 lg:grid-cols-4">
           {/* Ячейка 1: ABOUT */}
-          <a
-            href="#about"
+          <Link
+            to="/about"
             className="group relative border-y lg:border-r border-white/10 py-6 px-4 sm:px-6 flex items-center justify-between hover:bg-white/[0.03] transition-colors"
           >
             <span className="absolute top-1.5 left-4 sm:left-6 text-[6px] leading-none text-white/30">
@@ -52,14 +53,14 @@ export function Footer() {
             <span className="text-[6px] leading-none text-white/30 group-hover:text-white/70 self-end">
               ▪▪
             </span>
-          </a>
+          </Link>
 
-          {/* Ячейка 2: Пустая (без верхних/нижних линий) */}
+          {/* Ячейка 2: Пустая */}
           <div className="hidden lg:block border-r border-white/10" />
 
           {/* Ячейка 3: BLOG / JOURNAL */}
-          <a
-            href="#journal"
+          <Link
+            to="/blog"
             className="group relative border-y lg:border-r border-white/10 py-6 px-4 sm:px-6 flex items-center justify-between hover:bg-white/[0.03] transition-colors"
           >
             <span className="absolute top-1.5 left-4 sm:left-6 text-[6px] leading-none text-white/30">
@@ -71,17 +72,17 @@ export function Footer() {
             <span className="text-[6px] leading-none text-white/30 group-hover:text-white/70 self-end">
               ▪▪
             </span>
-          </a>
+          </Link>
 
-          {/* Ячейка 4: Пустая (без верхних/нижних линий) */}
+          {/* Ячейка 4: Пустая */}
           <div className="hidden lg:block" />
 
           {/* Второй ряд шахматки: Ячейка 5 пустая */}
           <div className="hidden lg:block border-r border-white/10" />
 
           {/* Ячейка 6: PROJECT */}
-          <a
-            href="#portfolio"
+          <Link
+            to="/projects"
             className="group relative border-b lg:border-y lg:border-r border-white/10 py-6 px-4 sm:px-6 flex items-center justify-between hover:bg-white/[0.03] transition-colors"
           >
             <span className="absolute top-1.5 left-4 sm:left-6 text-[6px] leading-none text-white/30">
@@ -93,14 +94,14 @@ export function Footer() {
             <span className="text-[6px] leading-none text-white/30 group-hover:text-white/70 self-end">
               ▪▪
             </span>
-          </a>
+          </Link>
 
           {/* Ячейка 7: Пустая */}
           <div className="hidden lg:block border-r border-white/10" />
 
           {/* Ячейка 8: CONTACT */}
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             className="group relative border-b lg:border-y border-white/10 py-6 px-4 sm:px-6 flex items-center justify-between hover:bg-white/[0.03] transition-colors"
           >
             <span className="absolute top-1.5 left-4 sm:left-6 text-[6px] leading-none text-white/30">
@@ -112,7 +113,7 @@ export function Footer() {
             <span className="text-[6px] leading-none text-white/30 group-hover:text-white/70 self-end">
               ▪▪
             </span>
-          </a>
+          </Link>
         </div>
 
         {/* Центральный полупрозрачный логотип INTERIO® STUDIO с единой прозрачностью */}
@@ -134,16 +135,16 @@ export function Footer() {
           </div>
 
           <div className="py-5 px-4 sm:px-6 lg:border-r border-white/10 flex items-center justify-between border-b sm:border-b-0">
-            <a href="#terms" className="hover:text-white transition-colors">
+            <Link to="/terms" className="hover:text-white transition-colors">
               {t("footer.terms")}
-            </a>
+            </Link>
             <span className="text-[6px] text-white/30">▪▪</span>
           </div>
 
           <div className="py-5 px-4 sm:px-6 lg:border-r border-white/10 flex items-center justify-between border-b sm:border-b-0">
-            <a href="#privacy" className="hover:text-white transition-colors">
+            <Link to="/privacy" className="hover:text-white transition-colors">
               {t("footer.privacy")}
-            </a>
+            </Link>
             <span className="text-[6px] text-white/30">▪▪▪</span>
           </div>
 

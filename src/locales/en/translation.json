@@ -302,5 +302,10 @@
     "rights": "© 2026 ALL RIGHTS RESERVED",
     "terms": "TERMS & CONDITIONS",
     "privacy": "PRIVACY POLICY"
+  },
+  "notFound": {
+    "title": "OOPS! PAGE NOT FOUND",
+    "subtitle": "We can't seem to find the page you're looking for",
+    "backHome": "BACK TO HOME"
   }
 }
