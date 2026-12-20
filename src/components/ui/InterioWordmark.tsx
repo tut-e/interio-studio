@@ -1,9 +1,14 @@
 interface InterioWordmarkProps {
   size?: "hero" | "preview";
+  variant?: "default" | "watermark";
 }
 
-export function InterioWordmark({ size = "hero" }: InterioWordmarkProps) {
+export function InterioWordmark({
+  size = "hero",
+  variant = "default",
+}: InterioWordmarkProps) {
   const isHero = size === "hero";
+  const isWatermark = variant === "watermark";
 
   return (
     <div
@@ -15,17 +20,19 @@ export function InterioWordmark({ size = "hero" }: InterioWordmarkProps) {
     >
       <span className="text-white inline-flex items-baseline">
         INTERI
-        {/* Вытянутая буква O с крупным значком ® */}
+        {/* Вытянутая буква O со значком ® */}
         <span className="relative inline-flex items-center ml-[0.03em]">
           <span
             className="inline-block rounded-full border-white w-[1.68em] h-[0.72em] border-[0.125em]"
             aria-label="O"
           />
           <span
-            className={`absolute font-medium leading-none text-white/25 ${
+            className={`absolute font-medium leading-none ${
+              isWatermark ? "text-white" : "text-white/25"
+            } ${
               isHero
-                ? "-top-[0.1em] -right-[0.68em] text-[0.4em]"
-                : "-top-[0.1em] -right-[0.68em] text-[0.4em]"
+                ? "-top-[0.24em] -right-[0.94em] text-[0.44em]"
+                : "-top-[0.24em] -right-[0.94em] text-[0.46em]"
             }`}
           >
             ®
@@ -33,7 +40,11 @@ export function InterioWordmark({ size = "hero" }: InterioWordmarkProps) {
         </span>
       </span>
 
-      <span className="font-semibold tracking-[-0.015em] text-white/25 text-[0.42em] ml-[0.18em]">
+      <span
+        className={`font-semibold tracking-[-0.015em] text-[0.42em] ml-[0.18em] ${
+          isWatermark ? "text-white" : "text-white/25"
+        }`}
+      >
         STUDIO
       </span>
     </div>

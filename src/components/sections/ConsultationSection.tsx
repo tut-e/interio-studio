@@ -133,12 +133,6 @@ export function ConsultationSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#09090B] via-transparent to-[#09090B]/95" />
       </div>
 
-      {/* Центральная вертикальная разделительная линия (на всю высоту секции) */}
-      <div
-        aria-hidden="true"
-        className="hidden lg:block pointer-events-none absolute inset-y-0 left-1/2 w-[1px] bg-white/10 z-10"
-      />
-
       {/* Верхняя шапка: START YOUR JOURNEY // слева и CONSULTATION *(PROJECT INQUIRY) по центру */}
       <div className="relative z-20 max-w-[1440px] w-full mx-auto px-4 sm:px-8 mb-12 sm:mb-16">
         <div className="text-[10px] sm:text-[11px] font-medium tracking-[0.14em] text-white/55 uppercase mb-3 sm:mb-0">
