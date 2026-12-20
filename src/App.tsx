@@ -2,6 +2,7 @@ import { Header } from "./components/layout/Header";
 import { Hero } from "./components/sections/Hero";
 import { AboutSection } from "./components/sections/AboutSection";
 import { ServicesSection } from "./components/sections/ServicesSection";
+import { ProcessSection } from "./components/sections/ProcessSection";
 
 export function App() {
   return (
@@ -11,6 +12,7 @@ export function App() {
         <Hero />
         <AboutSection />
         <ServicesSection />
+        <ProcessSection />
       </main>
     </div>
   );

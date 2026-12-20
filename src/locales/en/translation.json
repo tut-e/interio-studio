@@ -75,5 +75,32 @@
         "desc": "Complete coordination from concept to installation, ensuring seamless execution."
       }
     ]
+  },
+  "process": {
+    "sectionTag": "HOW WE WORK //",
+    "title": "PROCESS",
+    "badge": "*(BEHIND THE DESIGN)",
+    "steps": [
+      {
+        "num": "//Step 01",
+        "title": "Discovery & Consultation",
+        "desc": "Understanding your vision, lifestyle, & goals to build the perfect foundation."
+      },
+      {
+        "num": "//Step 02",
+        "title": "Concept & Design",
+        "desc": "Creating tailored concepts, layouts, & material selections for your space."
+      },
+      {
+        "num": "//Step 03",
+        "title": "Visualization & Planning",
+        "desc": "Realistic 3D visuals & drawings to review every design detail accurately."
+      },
+      {
+        "num": "//Step 04",
+        "title": "Execution & Handover",
+        "desc": "Overseeing execution, quality, and styling for a flawless final space."
+      }
+    ]
   }
 }
