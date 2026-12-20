@@ -224,5 +224,52 @@
         "answer": "Yes, our turnkey project management covers architectural supervision, contractor coordination, procurement, and final styling for a seamless handover."
       }
     ]
+  },
+  "consultation": {
+    "sectionTag": "START YOUR JOURNEY //",
+    "title": "CONSULTATION",
+    "badge": "*(PROJECT INQUIRY)",
+    "specialistBadge": "EMILY CARTER",
+    "calc": {
+      "toggleLabel": "COST CALCULATOR",
+      "areaLabel": "Total Area",
+      "areaUnit": "m²",
+      "packageLabel": "Service Package",
+      "packages": {
+        "concept": { "name": "Layout & 3D", "rate": 55 },
+        "standard": { "name": "Full Design Project", "rate": 90 },
+        "turnkey": { "name": "Turnkey & Supervision", "rate": 140 }
+      },
+      "estimatedLabel": "Estimated Project Cost:",
+      "currency": "$"
+    },
+    "form": {
+      "nameLabel": "Your Name",
+      "namePlaceholder": "Enter your full name",
+      "contactLabel": "Email or Telegram",
+      "contactPlaceholder": "Enter your email or @username",
+      "typeLabel": "Project Type",
+      "typePlaceholder": "Select your project",
+      "types": [
+        "Residential Apartment / Penthouse",
+        "Private Villa / House",
+        "Executive Office / Workspace",
+        "Boutique / Restaurant / Commercial"
+      ],
+      "budgetLabel": "Project Budget",
+      "budgetPlaceholder": "Select your budget",
+      "budgets": [
+        "$5,000 — $15,000",
+        "$15,000 — $35,000",
+        "$35,000 — $75,000",
+        "$75,000+"
+      ],
+      "detailsLabel": "Project Details",
+      "detailsPlaceholder": "Tell us about your project, goals, and timeline...",
+      "submit": "START PROJECT",
+      "sending": "SENDING...",
+      "success": "Inquiry sent! Our lead architect will reach out shortly.",
+      "error": "Failed to send message. Please check Telegram config or try again."
+    }
   }
 }
