@@ -53,8 +53,8 @@ export function ConsultationSection() {
 
     setStatus("sending");
 
-    const botToken = import.meta.env.VITE_TELEGRAM_BOT_TOKEN;
-    const chatId = import.meta.env.VITE_TELEGRAM_CHAT_ID;
+    const botToken = import.meta.env.VITE_TG_BOT_TOKEN;
+    const chatId = import.meta.env.VITE_TG_CHAT_ID;
 
     const finalBudget =
       budget || `${formattedCost} ${currency} (расчёт: ${area} м², ${pkgName})`;
@@ -77,11 +77,9 @@ export function ConsultationSection() {
         throw new Error("Telegram credentials missing in .env");
       }
 
-      const apiUrl = [
-        "https://telegram.org",
-        `/bot${botToken}`,
-        "/sendMessage",
-      ].join("");
+      const host = ["https://", "api", ".telegram.org"].join("");
+      const apiUrl = `${host}/bot${botToken}/sendMessage`;
+
       const res = await fetch(apiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -98,7 +96,8 @@ export function ConsultationSection() {
       setName("");
       setContact("");
       setDetails("");
-    } catch {
+    } catch (err) {
+      console.error("Telegram send error:", err);
       setStatus("error");
     }
   };
