@@ -129,5 +129,47 @@
         "title": "Luxury Penthouse"
       }
     ]
+  },
+  "experts": {
+    "sectionTag": "MEET OUR TEAM //",
+    "title": "EXPERTS",
+    "badge": "*(INTERIOR SPECIALISTS)",
+    "members": [
+      {
+        "firstName": "LUCAS",
+        "lastName": "BENNETT",
+        "fullName": "LUCAS BENNETT",
+        "experience": "12+ YEARS EXPERIENCE",
+        "role": "SENIOR INTERIOR DESIGNER"
+      },
+      {
+        "firstName": "OLIVER",
+        "lastName": "HAYES",
+        "fullName": "OLIVER HAYES",
+        "experience": "10+ YEARS EXPERIENCE",
+        "role": "INTERIOR ARCHITECT"
+      },
+      {
+        "firstName": "ETHAN",
+        "lastName": "BROOKS",
+        "fullName": "ETHAN BROOKS",
+        "experience": "8+ YEARS EXPERIENCE",
+        "role": "CREATIVE DIRECTOR"
+      },
+      {
+        "firstName": "NATHAN",
+        "lastName": "FOSTER",
+        "fullName": "NATHAN FOSTER",
+        "experience": "9+ YEARS EXPERIENCE",
+        "role": "PROJECT DESIGN MANAGER"
+      },
+      {
+        "firstName": "DANIEL",
+        "lastName": "CARTER",
+        "fullName": "DANIEL CARTER",
+        "experience": "8+ YEARS EXPERIENCE",
+        "role": "FURNITURE & STYLING SPECIALIST"
+      }
+    ]
   }
 }

@@ -129,5 +129,47 @@
         "title": "Видовой пентхаус"
       }
     ]
+  },
+  "experts": {
+    "sectionTag": "НАША КОМАНДА //",
+    "title": "ЭКСПЕРТЫ",
+    "badge": "*(СПЕЦИАЛИСТЫ ПО ИНТЕРЬЕРАМ)",
+    "members": [
+      {
+        "firstName": "LUCAS",
+        "lastName": "BENNETT",
+        "fullName": "ЛУКАС БЕННЕТТ",
+        "experience": "12+ ЛЕТ ОПЫТА",
+        "role": "ВЕДУЩИЙ ДИЗАЙНЕР ИНТЕРЬЕРОВ"
+      },
+      {
+        "firstName": "OLIVER",
+        "lastName": "HAYES",
+        "fullName": "ОЛИВЕР ХЕЙС",
+        "experience": "10+ ЛЕТ ОПЫТА",
+        "role": "АРХИТЕКТОР ИНТЕРЬЕРОВ"
+      },
+      {
+        "firstName": "ETHAN",
+        "lastName": "BROOKS",
+        "fullName": "ИТАН БРУКС",
+        "experience": "8+ ЛЕТ ОПЫТА",
+        "role": "КРЕАТИВНЫЙ ДИРЕКТОР"
+      },
+      {
+        "firstName": "NATHAN",
+        "lastName": "FOSTER",
+        "fullName": "НЕЙТАН ФОСТЕР",
+        "experience": "9+ ЛЕТ ОПЫТА",
+        "role": "МЕНЕДЖЕР ПРОЕКТОВ"
+      },
+      {
+        "firstName": "DANIEL",
+        "lastName": "CARTER",
+        "fullName": "ДЭНИЕЛ КАРТЕР",
+        "experience": "8+ ЛЕТ ОПЫТА",
+        "role": "СПЕЦИАЛИСТ ПО МЕБЕЛИ И ДЕКОРУ"
+      }
+    ]
   }
 }
