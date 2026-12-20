@@ -157,34 +157,33 @@ export function ConsultationSection() {
 
       {/* Основная 2-колоночная зона */}
       <div className="relative z-20 max-w-[1440px] w-full mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-0 flex-1 items-end">
-        {/* Левая колонка: Огромный полупрозрачный логотип INTERIO® + портрет специалиста (только на десктопе) */}
-        <div className="hidden lg:flex relative flex-col justify-end items-start pt-0 order-1">
-          {/* Фоновая полупрозрачная надпись INTERIO® */}
-          <div
-            aria-hidden="true"
-            className="select-none pointer-events-none font-bold text-6xl sm:text-8xl xl:text-[112px] tracking-tight leading-none text-white/[0.12] flex items-start mb-6 sm:mb-10"
-          >
-            <span>INTERI</span>
-            <span className="inline-block w-14 sm:w-20 h-7 sm:h-10 rounded-full border-[6px] sm:border-[9px] border-white/[0.12] ml-1 self-center" />
-            <span className="text-xl sm:text-2xl font-normal ml-1 -mt-1">
-              ®
-            </span>
-          </div>
+        {/* Левая колонка: Надпись INTERIO® на заднем плане за специалистом */}
+        <div className="hidden lg:flex relative flex-col justify-end items-center pt-12 pr-8 xl:pr-14 order-1 self-end">
+          <div className="relative w-full max-w-[540px] flex justify-center">
+            {/* Задний слой: крупное INTERIO® за спиной специалиста, приподнято выше */}
+            <div className="absolute inset-x-0 bottom-28 xl:bottom-36 z-0 flex items-center justify-center pointer-events-none select-none">
+              <div className="relative inline-flex items-baseline font-bold text-[76px] xl:text-[96px] tracking-[-0.03em] leading-none text-white/[0.14]">
+                <span>INTERI</span>
+                <span className="relative inline-flex items-center ml-[0.03em]">
+                  <span className="inline-block w-[1.72em] h-[0.72em] rounded-full border-[0.125em] border-white/[0.14]" />
+                  <span className="absolute -top-[0.22em] -right-[0.95em] text-[0.42em] font-medium leading-none text-white/[0.14]">
+                    ®
+                  </span>
 
-          {/* Портрет специалиста поверх надписи */}
-          <div className="relative w-[260px] sm:w-[320px] xl:w-[350px] -mt-24 sm:-mt-32 lg:ml-6">
+                  {/* Имя специалиста внутри вытянутой буквы O */}
+                  <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[10px] xl:text-[11px] font-semibold tracking-[0.14em] text-white uppercase">
+                    {t("consultation.specialistBadge")}
+                  </span>
+                </span>
+              </div>
+            </div>
+
+            {/* Передний слой: портрет специалиста поверх букв */}
             <img
               src="/consultation/specialist.png"
               alt={t("consultation.specialistBadge")}
-              className="w-full h-auto object-contain block"
+              className="w-[88%] max-w-[460px] h-auto object-contain block relative z-10"
             />
-
-            {/* Чёрная пилюля-бейдж EMILY CARTER */}
-            <div className="absolute bottom-14 sm:bottom-16 right-0 sm:-right-6 bg-[#0B0B0D]/90 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full shadow-lg">
-              <span className="text-[9px] sm:text-[10px] font-semibold tracking-[0.12em] text-white uppercase">
-                {t("consultation.specialistBadge")}
-              </span>
-            </div>
           </div>
         </div>
 
