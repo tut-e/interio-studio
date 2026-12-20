@@ -5,6 +5,7 @@ import { ServicesSection } from "./components/sections/ServicesSection";
 import { ProcessSection } from "./components/sections/ProcessSection";
 import { ProjectsSection } from "./components/sections/ProjectsSection";
 import { ExpertsSection } from "./components/sections/ExpertsSection";
+import { TestimonialsSection } from "./components/sections/TestimonialsSection";
 
 export function App() {
   return (
@@ -17,6 +18,7 @@ export function App() {
         <ProcessSection />
         <ProjectsSection />
         <ExpertsSection />
+        <TestimonialsSection />
       </main>
     </div>
   );

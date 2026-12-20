@@ -17,7 +17,7 @@ export function Header() {
   useEffect(() => {
     const handleScroll = () => {
       const headerOffset = 60;
-      const lightSectionIds = ["about", "portfolio", "experts"];
+      const lightSectionIds = ["about", "portfolio", "experts", "testimonials"];
 
       const isOverLight = lightSectionIds.some((id) => {
         const el = document.getElementById(id);

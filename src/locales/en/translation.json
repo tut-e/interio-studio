@@ -171,5 +171,27 @@
         "role": "FURNITURE & STYLING SPECIALIST"
       }
     ]
+  },
+  "testimonials": {
+    "sectionTag": "WHAT CLIENTS SAY //",
+    "title": "TESTIMONIALS",
+    "badge": "*(WORDS OF TRUST)",
+    "items": [
+      {
+        "quote": "The team transformed our ideas into a timeless interior with us remarkable creativity and precision. Every moment of the experience felt effortless & topnotch.",
+        "author": "James Anderson",
+        "role": "Business Owner"
+      },
+      {
+        "quote": "Exceptional attention to detail, natural textures, and lighting. Our residence feels both like an architectural gallery and a deeply comfortable home.",
+        "author": "Sophia Laurent",
+        "role": "Private Investor"
+      },
+      {
+        "quote": "A rare studio where project management and supervision eliminate every stress. Delivered right on schedule and identical to the initial 3D vision.",
+        "author": "Marcus Vance",
+        "role": "Creative Entrepreneur"
+      }
+    ]
   }
 }
