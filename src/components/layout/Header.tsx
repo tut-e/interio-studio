@@ -16,19 +16,17 @@ export function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const aboutEl = document.getElementById("about");
-      const servicesEl = document.getElementById("services");
       const headerOffset = 60;
+      const lightSectionIds = ["about", "portfolio"];
 
-      if (aboutEl && servicesEl) {
-        const aboutTop = aboutEl.getBoundingClientRect().top;
-        const servicesTop = servicesEl.getBoundingClientRect().top;
-        setIsLightSurface(
-          aboutTop <= headerOffset && servicesTop > headerOffset,
-        );
-      } else {
-        setIsLightSurface(window.scrollY >= window.innerHeight - headerOffset);
-      }
+      const isOverLight = lightSectionIds.some((id) => {
+        const el = document.getElementById(id);
+        if (!el) return false;
+        const rect = el.getBoundingClientRect();
+        return rect.top <= headerOffset && rect.bottom > headerOffset;
+      });
+
+      setIsLightSurface(isOverLight);
     };
 
     handleScroll();

@@ -102,5 +102,32 @@
         "desc": "Overseeing execution, quality, and styling for a flawless final space."
       }
     ]
+  },
+  "projects": {
+    "sectionTag": "OUR BEST WORK //",
+    "title": "PROJECTS",
+    "badge": "*(COMPLETED DESIGNS)",
+    "items": [
+      {
+        "location": "New York, USA",
+        "year": "(2026)",
+        "title": "Modern Luxury Residence"
+      },
+      {
+        "location": "Los Angeles, USA",
+        "year": "(2026)",
+        "title": "Executive Office Workspace"
+      },
+      {
+        "location": "Chicago, USA",
+        "year": "(2025)",
+        "title": "Boutique Café Interior"
+      },
+      {
+        "location": "Miami, USA",
+        "year": "(2025)",
+        "title": "Luxury Penthouse"
+      }
+    ]
   }
 }
