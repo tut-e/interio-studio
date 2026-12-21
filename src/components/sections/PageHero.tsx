@@ -18,6 +18,7 @@ interface PageHeroProps {
   ratingCaption?: string;
   showAvatars?: boolean;
   badgeTitle?: string;
+  fadeBorders?: boolean;
 }
 
 export function PageHero({
@@ -28,6 +29,7 @@ export function PageHero({
   ratingCaption,
   showAvatars = true,
   badgeTitle,
+  fadeBorders = false,
 }: PageHeroProps) {
   const { t } = useTranslation();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -164,12 +166,20 @@ export function PageHero({
         <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-transparent to-[#09090B]" />
       </motion.div>
 
-      {/* Внешние боковые границы контейнера на всю высоту */}
+      {/* Внешние боковые границы контейнера */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 px-4 sm:px-8"
+        className={`pointer-events-none absolute inset-x-0 top-0 ${
+          fadeBorders ? "bottom-8 sm:bottom-12 lg:bottom-0" : "bottom-0"
+        } z-10 px-4 sm:px-8`}
       >
-        <div className="max-w-[1600px] h-full mx-auto border-x border-white/10" />
+        <div
+          className={`max-w-[1600px] h-full mx-auto border-x border-white/10 ${
+            fadeBorders
+              ? "lg:[mask-image:linear-gradient(to_bottom,black_0%,black_62%,transparent_100%)] lg:[-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_62%,transparent_100%)]"
+              : ""
+          }`}
+        />
       </div>
 
       {/* МОБИЛЬНАЯ ВЕРСИЯ: Заголовок сверху под шапкой */}

@@ -16,6 +16,7 @@ export function ContactPage() {
         showAvatars={false}
         badgeTitle={t("contactPage.badgeTitle")}
         ratingCaption={t("contactPage.badgeSubtitle")}
+        fadeBorders
       />
       <ConsultationSection showHeader={false} />
       <FaqSection />
