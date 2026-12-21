@@ -17,6 +17,7 @@ interface PageHeroProps {
   stylizeO?: boolean;
   ratingCaption?: string;
   showAvatars?: boolean;
+  badgeTitle?: string;
 }
 
 export function PageHero({
@@ -26,6 +27,7 @@ export function PageHero({
   stylizeO = true,
   ratingCaption,
   showAvatars = true,
+  badgeTitle,
 }: PageHeroProps) {
   const { t } = useTranslation();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -88,14 +90,20 @@ export function PageHero({
         )}
 
         <div className={showAvatars ? "text-left" : "text-center"}>
-          <div
-            className={`flex items-center gap-1.5 text-[11px] font-medium text-white leading-tight ${
-              showAvatars ? "" : "justify-center"
-            }`}
-          >
-            <span className="tracking-tight text-white">★★★★★</span>
-            <span>{t("hero.rating")}</span>
-          </div>
+          {badgeTitle ? (
+            <div className="text-[11px] font-semibold tracking-[0.08em] text-white uppercase leading-tight">
+              {badgeTitle}
+            </div>
+          ) : (
+            <div
+              className={`flex items-center gap-1.5 text-[11px] font-medium text-white leading-tight ${
+                showAvatars ? "" : "justify-center"
+              }`}
+            >
+              <span className="tracking-tight text-white">★★★★★</span>
+              <span>{t("hero.rating")}</span>
+            </div>
+          )}
           <p className="text-[8.5px] tracking-[0.08em] text-white/65 uppercase mt-0.5 leading-tight">
             {ratingCaption || t("hero.ratingCaption")}
           </p>
@@ -169,12 +177,12 @@ export function PageHero({
         {titleHeading}
       </div>
 
-      {/* МОБИЛЬНАЯ ВЕРСИЯ: Карточка рейтинга внизу экрана */}
+      {/* МОБИЛЬНАЯ ВЕРСИЯ: Карточка рейтинга / статуса внизу экрана */}
       <div className="relative z-20 max-w-[1600px] w-full mx-auto mt-auto lg:hidden">
         {ratingCard}
       </div>
 
-      {/* ДЕСКТОПНАЯ ВЕРСИЯ: Линии от самого верха до карточки рейтинга */}
+      {/* ДЕСКТОПНАЯ ВЕРСИЯ: Линии от самого верха до карточки */}
       <div className="hidden lg:flex relative z-20 max-w-[1600px] w-full mx-auto flex-1">
         <div className="flex-1 border-r border-white/10" />
 

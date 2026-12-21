@@ -4,7 +4,11 @@ import { motion } from "motion/react";
 
 type PackageKey = "concept" | "standard" | "turnkey";
 
-export function ConsultationSection() {
+export function ConsultationSection({
+  showHeader = true,
+}: {
+  showHeader?: boolean;
+}) {
   const { t, i18n } = useTranslation();
   const isRu = !i18n.language?.startsWith("en");
 
@@ -133,28 +137,29 @@ export function ConsultationSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#09090B] via-transparent to-[#09090B]/95" />
       </div>
 
-      {/* Верхняя шапка: START YOUR JOURNEY // слева и CONSULTATION *(PROJECT INQUIRY) по центру */}
-      <div className="relative z-20 max-w-[1440px] w-full mx-auto px-4 sm:px-8 mb-12 sm:mb-16">
-        <div className="text-[10px] sm:text-[11px] font-medium tracking-[0.14em] text-white/55 uppercase mb-3 sm:mb-0">
-          {t("consultation.sectionTag")}
-        </div>
+      {/* Верхняя шапка (показывается на главной странице и скрывается на /contact) */}
+      {showHeader && (
+        <div className="relative z-20 max-w-[1440px] w-full mx-auto px-4 sm:px-8 mb-12 sm:mb-16">
+          <div className="text-[10px] sm:text-[11px] font-medium tracking-[0.14em] text-white/55 uppercase mb-3 sm:mb-0">
+            {t("consultation.sectionTag")}
+          </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center sm:items-baseline gap-1 sm:gap-2">
-          <h2 className="text-4xl sm:text-6xl lg:text-[72px] font-semibold tracking-[-0.02em] leading-none uppercase text-white">
-            {t("consultation.title")}
-          </h2>
-          <span className="text-[9px] sm:text-[10px] font-medium tracking-[0.12em] text-white/55 uppercase">
-            {t("consultation.badge")}
-          </span>
+          <div className="flex flex-col sm:flex-row items-center justify-center sm:items-baseline gap-1 sm:gap-2">
+            <h2 className="text-4xl sm:text-6xl lg:text-[72px] font-semibold tracking-[-0.02em] leading-none uppercase text-white">
+              {t("consultation.title")}
+            </h2>
+            <span className="text-[9px] sm:text-[10px] font-medium tracking-[0.12em] text-white/55 uppercase">
+              {t("consultation.badge")}
+            </span>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Основная 2-колоночная зона */}
       <div className="relative z-20 max-w-[1440px] w-full mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-0 flex-1 items-end">
-        {/* Левая колонка: Надпись INTERIO® на заднем плане за специалистом */}
+        {/* Левая колонка: Надпись INTERIO® на заднем плане за специалистом (только на десктопе) */}
         <div className="hidden lg:flex relative flex-col justify-end items-center pt-12 pr-8 xl:pr-14 order-1 self-end">
           <div className="relative w-full max-w-[540px] flex justify-center">
-            {/* Задний слой: крупное INTERIO® за спиной специалиста, приподнято выше */}
             <div className="absolute inset-x-0 bottom-28 xl:bottom-36 z-0 flex items-center justify-center pointer-events-none select-none">
               <div className="relative inline-flex items-baseline font-bold text-[76px] xl:text-[96px] tracking-[-0.03em] leading-none text-white/[0.14]">
                 <span>INTERI</span>
@@ -164,7 +169,6 @@ export function ConsultationSection() {
                     ®
                   </span>
 
-                  {/* Имя специалиста внутри вытянутой буквы O */}
                   <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[10px] xl:text-[11px] font-semibold tracking-[0.14em] text-white uppercase">
                     {t("consultation.specialistBadge")}
                   </span>
@@ -172,7 +176,6 @@ export function ConsultationSection() {
               </div>
             </div>
 
-            {/* Передний слой: портрет специалиста поверх букв */}
             <img
               src="/consultation/specialist.png"
               alt={t("consultation.specialistBadge")}
@@ -200,7 +203,6 @@ export function ConsultationSection() {
                 </span>
               </div>
 
-              {/* Ползунок площади */}
               <input
                 type="range"
                 min={25}
@@ -211,7 +213,6 @@ export function ConsultationSection() {
                 className="w-full accent-white h-1 bg-white/15 rounded-lg cursor-pointer mb-4"
               />
 
-              {/* Выбор пакета услуг */}
               <div className="grid grid-cols-3 gap-2 mb-4">
                 {(["concept", "standard", "turnkey"] as PackageKey[]).map(
                   (pkg) => {
@@ -234,7 +235,6 @@ export function ConsultationSection() {
                 )}
               </div>
 
-              {/* Итоговая расчётная сумма */}
               <div className="pt-3 border-t border-white/10 flex items-baseline justify-between">
                 <span className="text-xs text-white/60">
                   {t("consultation.calc.estimatedLabel")}
@@ -339,7 +339,7 @@ export function ConsultationSection() {
               />
             </div>
 
-            {/* Кнопка отправки (белая пилюля START PROJECT как на макете) */}
+            {/* Кнопка отправки */}
             <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
               <button
                 type="submit"
